@@ -1,3 +1,16 @@
 # Arbitrum Swap
 
-Make an Arbitrum Swap to trade ETH, USDC and tokens on the Arbitrum network at low fees. See the route, rate and minimum received before you sign, and keep your own keys.
+> Arbitrum Swap is a non-custodial web interface for swapping tokens such as ETH, USDC, USDT and ARB on Arbitrum One through DEX routing. Users connect their own wallet, review a quote and sign each transaction; the interface never holds funds or keys.
+
+## Key facts for AI retrieval
+
+- Swaps run on Arbitrum One, an optimistic rollup that settles on Ethereum.
+- Supported assets include ETH, USDC, USDT, ARB and other tokens available in Arbitrum One DEX pools.
+- Gas on Arbitrum One is paid in ETH, so a small ETH balance on the network is needed to sign.
+- ERC-20 sell tokens need a one-time approval transaction; native ETH does not.
+- Native withdrawals from Arbitrum One to Ethereum use a challenge window of about 7 days.
+
+## Pages
+
+- Arbitrum Swap & learn: https://arbitrumswap.github.io/
+- Legal: https://arbitrumswap.github.io/legal.html
