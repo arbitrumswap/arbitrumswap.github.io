@@ -1,297 +1,267 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arbitrum Swap — swap tokens on Arbitrum One</title>
-<meta name="description" content="Arbitrum Swap is a non-custodial interface to swap ETH, USDC, USDT, ARB and other tokens on Arbitrum One through DEX routing, signed from your own wallet.">
-<meta name="robots" content="index,follow">
-<meta name="theme-color" content="#f3f6f9">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arbitrum Swap — Trade Tokens on Arbitrum Cheaply</title>
+<meta name="description" content="Make an Arbitrum Swap to trade ETH, USDC and tokens on the Arbitrum network at low fees. See the route, rate and minimum received before you sign, and keep your own keys.">
 <link rel="canonical" href="https://arbitrumswap.github.io/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Arbitrum Swap"><meta property="og:title" content="Arbitrum Swap — swap tokens on Arbitrum One"><meta property="og:description" content="Arbitrum Swap is a non-custodial interface to swap ETH, USDC, USDT, ARB and other tokens on Arbitrum One through DEX routing, signed from your own wallet."><meta property="og:url" content="https://arbitrumswap.github.io/"><meta property="og:image" content="https://arbitrumswap.github.io/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Arbitrum Swap — swap tokens on Arbitrum One"><meta name="twitter:description" content="Arbitrum Swap is a non-custodial interface to swap ETH, USDC, USDT, ARB and other tokens on Arbitrum One through DEX routing, signed from your own wallet."><meta name="twitter:image" content="https://arbitrumswap.github.io/og-image.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="manifest" href="manifest.webmanifest">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://arbitrumswap.github.io/#organization","name":"Arbitrum Swap","url":"https://arbitrumswap.github.io/","description":"Arbitrum Swap is a non-custodial interface to swap ETH, USDC, USDT, ARB and other tokens on Arbitrum One through DEX routing, signed from your own wallet.","logo":{"@type":"ImageObject","@id":"https://arbitrumswap.github.io/#logo","url":"https://arbitrumswap.github.io/icon.svg","caption":"Arbitrum Swap"}},{"@type":"WebSite","@id":"https://arbitrumswap.github.io/#website","url":"https://arbitrumswap.github.io/","publisher":{"@id":"https://arbitrumswap.github.io/#organization"},"name":"Arbitrum Swap"},{"@type":"WebPage","@id":"https://arbitrumswap.github.io/#webpage","url":"https://arbitrumswap.github.io/","publisher":{"@id":"https://arbitrumswap.github.io/#organization"},"name":"Arbitrum Swap — swap tokens on Arbitrum One","isPartOf":{"@id":"https://arbitrumswap.github.io/#website"},"mainEntity":{"@id":"https://arbitrumswap.github.io/#app"},"breadcrumb":{"@id":"https://arbitrumswap.github.io/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://arbitrumswap.github.io/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://arbitrumswap.github.io/"},{"@type":"ListItem","position":2,"name":"Arbitrum Swap","item":"https://arbitrumswap.github.io/"}]},{"@type":"WebApplication","@id":"https://arbitrumswap.github.io/#app","url":"https://arbitrumswap.github.io/","publisher":{"@id":"https://arbitrumswap.github.io/#organization"},"name":"Arbitrum Swap","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Arbitrum Swap is a non-custodial interface to swap ETH, USDC, USDT, ARB and other tokens on Arbitrum One through DEX routing, signed from your own wallet.","isPartOf":{"@id":"https://arbitrumswap.github.io/#website"}},{"@type":"FAQPage","@id":"https://arbitrumswap.github.io/#faq","isPartOf":{"@id":"https://arbitrumswap.github.io/#webpage"},"about":{"@id":"https://arbitrumswap.github.io/#app"},"name":"Arbitrum Swap FAQ","mainEntity":[{"@type":"Question","name":"What is an Arbitrum swap?","acceptedAnswer":{"@type":"Answer","text":"An Arbitrum swap is a token trade executed on Arbitrum One instead of Ethereum mainnet. A DEX pool or router prices the trade, and the result lands in your own wallet after you sign."}},{"@type":"Question","name":"Which token do I pay gas in on Arbitrum One?","acceptedAnswer":{"@type":"Answer","text":"Gas on Arbitrum One is paid in ETH, not ARB. Keep some ETH on the Arbitrum One network in the same wallet, even if you mostly hold USDC, USDT or ARB."}},{"@type":"Question","name":"Can I swap tokens that are still on Ethereum mainnet?","acceptedAnswer":{"@type":"Answer","text":"Not directly. This interface swaps on Arbitrum One, so mainnet tokens must be bridged over first. The bridge has its own fee and timing, shown by the bridge you use."}},{"@type":"Question","name":"Why does my swap need an approval?","acceptedAnswer":{"@type":"Answer","text":"ERC-20 tokens such as USDC, USDT and ARB need a one-time allowance so the router can move them for you. It is a separate transaction that costs gas. Native ETH needs no approval."}},{"@type":"Question","name":"Is swapping on Arbitrum cheaper than on Ethereum?","acceptedAnswer":{"@type":"Answer","text":"Gas is generally lower on Arbitrum One, but it still varies with network demand. Price impact and pool fees depend on liquidity and are included in the quote, so compare the quote rather than assuming."}},{"@type":"Question","name":"Does this interface hold my funds?","acceptedAnswer":{"@type":"Answer","text":"No. It is non-custodial: you connect your own wallet and sign each transaction. It never has access to your keys or a balance of yours."}}]}]}
-</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arbitrum Swap">
+<meta property="og:description" content="Make an Arbitrum Swap to trade ETH, USDC and tokens on the Arbitrum network at low fees. See the route, rate and minimum received before you sign, and keep your own keys.">
+<meta property="og:url" content="https://arbitrumswap.github.io/">
+<meta property="og:image" content="https://arbitrumswap.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arbitrum Swap">
+<meta name="twitter:description" content="Make an Arbitrum Swap to trade ETH, USDC and tokens on the Arbitrum network at low fees. See the route, rate and minimum received before you sign, and keep your own keys.">
+<meta name="twitter:image" content="https://arbitrumswap.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://arbitrumswap.github.io/#website", "url": "https://arbitrumswap.github.io/", "name": "Arbitrum Swap — Trade Tokens on Arbitrum Cheaply"}, {"@type": "WebPage", "@id": "https://arbitrumswap.github.io/#webpage", "url": "https://arbitrumswap.github.io/", "name": "Arbitrum Swap — Trade Tokens on Arbitrum Cheaply", "isPartOf": {"@id": "https://arbitrumswap.github.io/#website"}, "description": "Make an Arbitrum Swap to trade ETH, USDC and tokens on the Arbitrum network at low fees. See the route, rate and minimum received before you sign, and keep your own keys.", "datePublished": "2026-11-27", "dateModified": "2026-11-27"}, {"@type": "SoftwareApplication", "name": "Arbitrum Swap", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://arbitrumswap.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Swaps"}, {"@type": "ListItem", "position": 3, "name": "Arbitrum Swap"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need ETH for an Arbitrum Swap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Network gas on Arbitrum is paid in ETH, so keep a small balance even when every token in the trade is a stablecoin. Most wallets flag a swap that would fail from insufficient gas before you sign it."}}, {"@type": "Question", "name": "Why is an Arbitrum Swap cheaper than on Ethereum mainnet?", "acceptedAnswer": {"@type": "Answer", "text": "Arbitrum executes transactions off the Ethereum base layer and only posts compressed data back to it, which cuts gas to a fraction of mainnet. That gap narrows on networks with higher congestion but Arbitrum still comes out ahead in nearly every case."}}, {"@type": "Question", "name": "Do I need an account to swap on Arbitrum?", "acceptedAnswer": {"@type": "Answer", "text": "No. You connect a self-custody wallet and trade on-chain directly, with no sign-up and no custody of your funds at any point. The wallet you already use for Arbitrum works the same way here."}}, {"@type": "Question", "name": "Why did I receive less than the quoted rate?", "acceptedAnswer": {"@type": "Answer", "text": "Price impact from your trade size and the pool's fee reduce the output between quote and execution. The minimum received shown before you sign is the guaranteed floor at your chosen slippage, not the headline rate. Comparing quotes across routes before you sign is the simplest way to reduce this gap."}}, {"@type": "Question", "name": "What happens if my Arbitrum Swap transaction fails?", "acceptedAnswer": {"@type": "Answer", "text": "The transaction reverts and you keep your original tokens; only the gas spent on the attempt is lost. Nothing is exchanged unless the swap confirms in full."}}, {"@type": "Question", "name": "Can I swap any token on Arbitrum?", "acceptedAnswer": {"@type": "Answer", "text": "You can swap any token with a live, liquid pool; reachability depends on current liquidity rather than a fixed list. A deep pool quotes a tight price, while a thin or new pool may show high price impact or no route."}}, {"@type": "Question", "name": "Is a wallet approval needed for an Arbitrum Swap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the first time you trade a given token you grant the router a token approval before it can move that balance. Limiting the approval to the amount you intend to trade keeps the contract's reach no larger than necessary, and you can revoke that approval at any time from your wallet or a revocation tool."}}]}]}</script>
 <style>
-@font-face{font-family:'Inter';src:url('assets/inter.woff2') format('woff2');font-weight:400 700;font-display:swap}
-@font-face{font-family:'Space Grotesk';src:url('assets/space-grotesk.woff2') format('woff2');font-weight:500 700;font-display:swap}
-:root{
- --bg:#f3f6f9;--card:#fff;--ink:#0f1b2d;--muted:#737b88;--faint:#aeb4bf;
- --line:#e9eef3;--line-2:#dfe6ed;--panel:#f5f8fb;--panel-2:#ebf0f5;
- --accent:#213147;--accent-hover:#2c4060;--accent-ink:#1668b8;--accent-soft:#e2f1fc;--accent-on:#ffffff;--promo:#e8f4fd;--text-2:#4b5563;
- --shadow:0 1px 2px rgba(13,17,28,.04),0 24px 56px -40px rgba(13,17,28,.24);--pico-bg:#fff;--pico-ring:rgba(13,17,28,.06);
- --ease:cubic-bezier(.2,.7,.2,1);
- --head:"Space Grotesk","Arial",sans-serif;--body:"Inter","Arial",sans-serif;color-scheme:light}
+:root{--bg:#0B0D12;--surface:#12151C;--text:#EAEEF4;--muted:#8A93A3;--accent:#28A0F0;--accent-ink:#FFFFFF;--radius:14px;--display:"Space Grotesk";--body:"Inter"}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:var(--ink);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:none;-webkit-mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%);mask-image:linear-gradient(#000 0,rgba(0,0,0,.35) 60%,transparent 100%)}
-a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer;background:none;border:0;color:inherit}
-img{display:block;max-width:100%}
-h1,h2,h3{margin:0;font-family:var(--head);font-weight:500;letter-spacing:-.01em}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-
-.nav{display:flex;align-items:center;gap:24px;padding:16px 24px;max-width:1280px;margin:0 auto;width:100%}
-.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:20px;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.brand img{width:28px;height:28px}
-.nlinks{display:flex;align-items:center;gap:20px}
-.nlinks a{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;transition:color .16s var(--ease)}
-.nlinks a:hover{color:var(--ink)}
-.spacer{flex:1}
-main{flex:1}
-.chain{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;background:var(--panel-2);font-weight:500;font-size:14px;color:var(--ink);transition:background-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.chain img{width:20px;height:20px;border-radius:50%}
-.chain:hover{background:var(--line-2)}
-.chain .cv{width:12px;height:12px;color:var(--muted)}
-.connect{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font-weight:500;font-size:14px;transition:background-color .16s var(--ease),border-color .16s var(--ease);flex:0 0 auto;white-space:nowrap}
-.connect:hover{border-color:var(--faint);background:var(--panel)}
-
-.hero{display:flex;flex-direction:column;align-items:center;padding:32px 20px 48px}
-h1{font-size:clamp(36px,4.6vw,48px);line-height:1.08;letter-spacing:-.025em;text-align:center;color:var(--ink);margin:0 0 32px}
-
-.card{width:min(600px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
-.tabs{display:flex;align-items:center;gap:4px;padding:20px 20px 16px}
-.tab{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;font-weight:500;font-size:14px;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tab:hover{background:var(--panel-2);color:var(--ink)}
-.tab.on{background:var(--accent-soft);color:var(--accent-ink)}
-.tabs .sp{flex:1}
-.tabs .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background-color .16s var(--ease),color .16s var(--ease)}
-.tabs .ic:hover{background:var(--panel-2);color:var(--ink)}
-.tabs .ic svg{width:18px;height:18px}
-
-.promo{margin:0 20px;padding:32px;border-radius:12px;background:var(--promo);display:flex;align-items:center;gap:20px}
-.promo-txt{flex:1;min-width:0}
-.promo-h{font-family:var(--head);font-weight:500;font-size:clamp(22px,3.4vw,28px);line-height:1.2;letter-spacing:-.015em;color:var(--ink);margin:0 0 8px;text-wrap:balance}
-.promo-sub{font-size:15px;line-height:1.6;color:var(--text-2);margin:0;max-width:34ch}
-.promo-grid{flex:0 0 auto;display:grid;grid-template-columns:repeat(2,auto);gap:16px}
-.pico{width:52px;height:52px;border-radius:50%;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);display:grid;place-items:center;overflow:hidden}
-.pico img{width:100%;height:100%;object-fit:contain;display:block}
-.promo-flow{flex-direction:column;align-items:stretch;gap:24px}
-.promo-flow .promo-sub{max-width:44ch}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
-.flow li+li::before{content:"";position:absolute;top:22px;right:calc(50% + 30px);width:calc(100% - 52px);height:1px;background:var(--line-2)}
-.fi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:var(--pico-bg);box-shadow:0 0 0 1px var(--pico-ring);color:var(--accent-ink)}
-.fi img{width:100%;height:100%;display:block}
-.fi svg{width:20px;height:20px}
-.fi.on{background:var(--accent);color:var(--accent-on);box-shadow:none}
-.flow b{margin-top:4px;font-weight:500;font-size:14px;color:var(--ink)}
-.flow small{font-size:13px;line-height:1.4;color:var(--muted)}
-.cta-wrap{padding:20px}
-.cta{width:100%;height:60px;border-radius:12px;background:var(--accent);color:var(--accent-on);font-weight:500;font-size:16px;transition:background-color .16s var(--ease),transform .12s var(--ease)}
-.cta:hover{background:var(--accent-hover)}
-.cta:active{transform:scale(.99)}
-@media(max-width:470px){.promo{flex-direction:column;align-items:flex-start}.promo-grid{grid-template-columns:repeat(4,auto)}.promo-sub{max-width:none}}
-
-.learn{max-width:720px;margin:48px auto 0;width:100%;padding:0 24px 72px}
-.learn-h{font-size:14px;font-weight:500;color:var(--muted);text-align:center;margin:0 0 12px}
-.lrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:flex-start}
-.lcard{flex:0 0 auto;background:transparent;border:1px solid var(--line-2);border-radius:10px;transition:background-color .16s var(--ease),border-color .16s var(--ease)}
-.lcard>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;font-weight:500;font-size:14px;color:var(--text-2)}
-.lcard>summary::-webkit-details-marker{display:none}
-.lcard:hover{border-color:var(--faint);background:var(--card)}.lcard:hover>summary{color:var(--ink)}
-.lcard .chev{width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);margin-top:-4px;flex-shrink:0;transition:transform .16s var(--ease)}
-.lcard[open]{order:9;flex:0 0 100%;min-width:0;background:var(--card);border-color:var(--line-2);border-radius:16px;margin-top:8px}
-.lcard[open]>summary{height:auto;padding:20px 24px 0;color:var(--muted);font-size:13px}
-.lcard[open] .chev{transform:rotate(225deg);margin-top:4px}
-.lbody{padding:4px 24px 24px;max-width:660px}
-.lbody h2{font-size:22px;line-height:1.3;color:var(--ink);margin:8px 0 4px}
-.lbody h3{font-size:15px;line-height:1.4;color:var(--ink);margin:20px 0 4px}
-.lbody p{margin:0;font-size:15px;line-height:1.7;color:var(--text-2)}
-.lbody p+p{margin-top:8px}
-.lbody ul,.lbody ol{margin:8px 0 0;padding-left:20px}
-.lbody li{font-size:15px;line-height:1.7;color:var(--text-2);margin-bottom:4px}
-.lbody a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
-.lbody strong,.lbody b{color:var(--ink);font-weight:500}
-.lbody .tbl{overflow-x:auto;margin:16px 0 4px}
-.lbody table{width:100%;min-width:420px;border-collapse:collapse;font-size:14px}
-.lbody caption{text-align:left;color:var(--muted);font-size:13px;margin-bottom:8px}
-.lbody th,.lbody td{text-align:left;padding:8px 12px;border:1px solid var(--line-2);vertical-align:top;line-height:1.45}
-.lbody thead th{background:var(--panel);color:var(--ink);font-weight:500}
-.lbody tbody th{background:var(--panel);color:var(--muted);white-space:nowrap;font-weight:500}
-.lbody td{color:var(--text-2)}
-.lfaq h3{margin-top:16px;font-size:16px}
-
-footer{border-top:1px solid var(--line-2);background:var(--card)}
-.foot{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:20px 24px 24px;color:var(--muted);font-size:13px}
-.foot a{color:var(--muted);transition:color .16s var(--ease)}.foot a:hover{color:var(--ink)}.foot .sep{color:var(--faint)}
-
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-size:13px;box-shadow:0 16px 40px -16px rgba(13,17,28,.5);z-index:60;opacity:0;visibility:hidden;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility .2s;max-width:calc(100% - 32px)}
-.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
-
-@media(max-width:1120px){.nlinks{display:none}}
-@media(max-width:720px){.chain span{display:none}.chain{padding:0 8px;gap:4px}}
-@media(max-width:560px){
-  .nav{padding:12px 16px;gap:8px}
-  .brand{font-size:16px}
-  .brand img{width:24px;height:24px}
-  .chain{height:36px;padding:0 8px;gap:4px}
-  .chain span{display:none}
-  .connect{height:36px;padding:0 12px;font-size:13px}
-  .hero{padding:24px 16px 40px}
-  .tabs{padding:16px 16px 12px}.promo{margin:0 16px;padding:24px}.cta-wrap{padding:16px}.cta{height:56px}
-  .learn{margin-top:40px;padding:0 16px 56px}
-}
+html{scroll-behavior:smooth;scroll-padding-top:2rem}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--accent-ink)}
+a{color:var(--text);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+a,input,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+img,svg{max-width:100%;vertical-align:middle}
+img{height:auto}
+h1,h2,h3,h4,h5,h6{font-family:var(--display);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+p{margin:0 0 1.25rem}
+.c4bc48b{width:min(1180px,calc(100% - 4rem));margin-inline:auto}
+.c1c46f7{position:absolute;top:1rem;left:1rem;transform:translateY(-180%);z-index:5;padding:.65rem 1rem;background:var(--surface);border-radius:var(--radius)}
+.c1c46f7:focus{transform:translateY(0)}
+.cc1a244{min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:2rem;border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.cb43d1e{display:flex;align-items:center;gap:.75rem;font:650 1.15rem/1.2 var(--display);letter-spacing:-.035em}
+.ca01c9e{display:grid;place-items:center;width:38px;height:38px;background:var(--accent);color:var(--accent-ink);border-radius:var(--radius)}
+.c86e838{width:20px;height:20px;fill:none;stroke:var(--text);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.ca01c9e .c86e838,.cd4c931 .c86e838{stroke:var(--accent-ink)}
+.c4b1818{display:flex;align-items:center;gap:1.75rem;font-size:.875rem;font-weight:550}
+.c4b1818 a{text-decoration:none}
+.c4b1818 .cf7b0d7{padding:.6rem 1rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 13%,transparent);border-radius:var(--radius)}
+.ca40ed8{padding-block:1.6rem .5rem;font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.c7cc3ca{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;list-style:none;padding:0;margin:0;color:var(--muted)}
+.c7cc3ca a{color:var(--muted);text-decoration:none}
+.c7cc3ca a:hover{color:var(--text);text-decoration:underline}
+.c7903e7{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,4rem);align-items:start;padding-block:2.25rem 3.5rem}
+.c1275cc{min-width:0}
+.c8f8105{display:flex;align-items:center;gap:.6rem;margin-bottom:1.4rem;color:var(--muted);font-size:.875rem}
+.c8f8105::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent)}
+h1{font-size:clamp(2.65rem,4.7vw,4.7rem);font-weight:600;margin:0 0 1.5rem;overflow-wrap:anywhere}
+h1 em{font-style:normal;color:var(--accent)}
+.c98bba1{font-size:1.075rem;line-height:1.85;color:var(--muted);max-width:48ch;margin-bottom:2rem}
+.cd4c931{display:inline-flex;align-items:center;justify-content:center;gap:1.4rem;min-height:52px;padding:.85rem 1.4rem;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 88%,var(--surface)),var(--accent));color:var(--accent-ink);font-weight:650;font-size:.9rem;text-decoration:none;border:1px solid color-mix(in srgb,var(--accent) 80%,var(--text));border-radius:var(--radius);box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .18s ease,box-shadow .18s ease}
+.cd4c931:hover{color:var(--accent-ink);transform:translateY(-2px);box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 25%,transparent)}
+.c2631ca{position:relative;isolation:isolate;min-width:0;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius);box-shadow:0 24px 65px -28px color-mix(in srgb,var(--text) 28%,transparent),0 3px 10px color-mix(in srgb,var(--text) 4%,transparent)}
+.c2631ca::before{content:"";position:absolute;inset:-1.5rem;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 80% 15%,color-mix(in srgb,var(--accent) 13%,transparent),color-mix(in srgb,var(--accent) 0%,transparent) 68%);border-radius:var(--radius)}
+.cbc6bac{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.5rem 1.75rem;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent)}
+.cbc6bac h2{font-size:1.2rem;font-weight:600;margin:0}
+.c709d52{font-size:.72rem;line-height:1.4;color:var(--muted);padding:.35rem .65rem;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius)}
+.cca0c22{padding:1.6rem 1.75rem 1.75rem}
+.cf9bd47{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:.6rem;margin-bottom:1.5rem}
+.c825d92{min-width:0;display:flex;align-items:center;gap:.75rem;padding:.85rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--text) 7%,transparent);border-radius:var(--radius)}
+.caa98dc{font-size:.75rem;color:var(--muted)}
+.c3e999b{display:flex;align-items:center;justify-content:center;min-width:0;overflow-wrap:anywhere;line-height:1.25;font-size:.8rem}
+.c3e999b img,.c3e999b svg{width:32px;max-height:32px;object-fit:contain}
+.c141cb0{display:grid;place-items:center;height:36px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:50%}
+.c819859{display:block;margin-bottom:.5rem;font-size:.825rem;font-weight:550}
+.c14c759{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0 0 1.3rem}
+.ce7331d{min-width:0}
+.c6b2737{position:relative}
+.c6b2737::after{content:"";position:absolute;right:.9rem;top:50%;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.ca632bc{width:100%;padding:.7rem 2rem .7rem .85rem;background:var(--bg);color:var(--text);border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius);font:550 .9rem/1.3 var(--body);appearance:none;-webkit-appearance:none;cursor:pointer}
+.ca632bc:focus-visible{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.c9d1307{display:flex;align-items:center;gap:.5rem;padding:.8rem 1rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--text) 18%,transparent);border-radius:var(--radius)}
+.c9d1307:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent)}
+.c9d1307 input{width:100%;min-width:0;padding:0;border:0;outline:none;background:var(--bg);color:var(--text);font:550 2rem/1.3 var(--display);font-variant-numeric:tabular-nums}
+.c9d1307 input::placeholder{color:var(--muted)}
+.c996c7c{font-size:.8rem;color:var(--muted)}
+.cfaef6d{font-size:.72rem;line-height:1.6;color:var(--muted);margin:.6rem 0 1.3rem}
+.c39fc26{font-size:.8rem;color:var(--text);margin:.6rem 0}
+[hidden]{display:none!important}
+.c684d33{padding:1.2rem;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),color-mix(in srgb,var(--accent) 3%,var(--surface)));border:1px solid color-mix(in srgb,var(--accent) 18%,transparent);border-radius:var(--radius)}
+.c3ad023{display:block;color:var(--muted);font-size:.78rem;margin-bottom:.3rem}
+.caaa9a8{display:block;font:600 clamp(1.9rem,3vw,2.6rem)/1.2 var(--display);letter-spacing:-.045em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cc6c7fc{font:400 .8rem/1.5 var(--body);letter-spacing:0;color:var(--muted)}
+.cef18f8{display:grid;gap:.6rem;margin:1rem 0 0;padding-top:.9rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);font-size:.8rem}
+.cef18f8 div{display:flex;justify-content:space-between;gap:1rem}
+.cef18f8 dt{color:var(--muted)}
+.cef18f8 dd{margin:0;text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
+.c2631ca .cd4c931{display:flex;width:100%;margin-top:1.25rem;justify-content:space-between}
+.cf91930{margin-top:1rem;color:var(--muted);font-size:.75rem}
+.cf91930 summary{cursor:pointer;text-underline-offset:.2em}
+.cf91930 summary:hover{color:var(--text)}
+.cf91930 p{margin:.7rem 0 0;line-height:1.7}
+.c5fa2ca{padding:2rem 2.25rem;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:var(--radius)}
+.c529aa4{font-size:1.4rem;font-weight:600;margin:0 0 1.4rem}
+.cc3d8c9{overflow-x:auto}
+.c4d2a99{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}
+.c4d2a99 caption{text-align:left;color:var(--muted);padding-bottom:1rem}
+.c4d2a99 th,.c4d2a99 td{padding:1rem 1.1rem;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent);vertical-align:top;overflow-wrap:anywhere}
+.c4d2a99 th{font-weight:550;color:var(--muted)}
+.c4d2a99 th:first-child,.c4d2a99 td:first-child{padding-left:0}
+.c4d2a99 th:last-child,.c4d2a99 td:last-child{padding-right:0}
+.c4d2a99 tbody tr:last-child>*{border-bottom:0}
+.c4c3560{width:min(800px,100%);margin:4.5rem auto}
+.c73b80e{margin-bottom:3.25rem;scroll-margin-top:2rem}
+.c1e2c8c{font:600 clamp(1.65rem,3vw,2.3rem)/1.2 var(--display);letter-spacing:-.035em;margin:0 0 1.25rem;text-wrap:balance}
+.cba3fdc{color:var(--muted);font:400 1rem/1.85 var(--body);overflow-wrap:anywhere}
+.cba3fdc h3,.cba3fdc h4{color:var(--text);margin:1.8rem 0 .8rem}
+.cba3fdc strong{color:var(--text);font-weight:600}
+.cba3fdc a,.cbfd0c4 a,.c828bda a{text-decoration-color:color-mix(in srgb,var(--accent) 60%,var(--text))}
+.cba3fdc ul,.cba3fdc ol,.cbfd0c4 ul,.cbfd0c4 ol{padding-left:1.4rem}
+.cba3fdc li+li,.cbfd0c4 li+li{margin-top:.5rem}
+.cba3fdc blockquote{margin:1.8rem 0;padding:.3rem 0 .3rem 1.25rem;border-left:3px solid var(--accent);color:var(--text)}
+.cba3fdc blockquote p:last-child{margin-bottom:0}
+.cba3fdc table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.cba3fdc th,.cba3fdc td{padding:.75rem;border:1px solid color-mix(in srgb,var(--text) 12%,transparent);text-align:left}
+.cba3fdc code,.cba3fdc pre{font-family:var(--body);background:var(--surface);border-radius:var(--radius)}
+.cba3fdc pre{padding:1rem;overflow-x:auto}
+.ceb0d06{margin:.85rem 0;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 11%,transparent);border-radius:var(--radius);overflow:hidden}
+.c9a56b2{position:relative;list-style:none;cursor:pointer;padding:1.3rem 3.8rem 1.3rem 1.4rem;font:550 1.05rem/1.5 var(--display);color:var(--text)}
+.c9a56b2::-webkit-details-marker{display:none}
+.c9a56b2::after{content:"+";position:absolute;right:1.4rem;top:1.25rem;font:400 1.4rem/1.2 var(--body);color:var(--muted)}
+.ceb0d06[open]>.c9a56b2::after{content:"−"}
+.ceb0d06[open]{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.c9a56b2:focus-visible{outline-offset:-5px}
+.cbfd0c4{padding:0 1.4rem 1.4rem;color:var(--muted);font-size:.95rem;line-height:1.8;overflow-wrap:anywhere}
+.cbfd0c4 p:last-child{margin-bottom:0}
+.c24d4f9{padding:2rem 0 3rem;border-top:1px solid color-mix(in srgb,var(--text) 12%,transparent)}
+.cfaafcf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 2rem;list-style:none;padding:0;margin:0}
+.c828bda{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere;padding:.65rem 0}
+.cc82af6{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.6rem 2rem;border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);font-size:.8rem;color:var(--muted)}
+.cc82af6 p{margin:0}
+.cc82af6 a{color:var(--muted)}
+@media(min-width:1500px){.c7903e7{padding-block:2.75rem 4rem}}
+@media(max-width:900px){.c7903e7{gap:2rem}.cbc6bac,.cca0c22{padding:1.25rem}.c825d92{padding:.65rem;gap:.5rem}.c4b1818{gap:1rem}}
+@media(max-width:760px){.c4bc48b{width:calc(100% - 2.5rem)}.cc1a244{min-height:80px;gap:1rem}.c4b1818 .c724081{display:none}.c7903e7{grid-template-columns:1fr;padding-block:2.5rem 3rem;gap:2.5rem}.c1275cc{max-width:600px}h1{font-size:clamp(2.6rem,9vw,4rem)}.c98bba1{max-width:55ch}.c2631ca{width:100%;max-width:520px;justify-self:center}.c2631ca::before{inset:-.75rem}.c5fa2ca{padding:1.5rem}.c4c3560{margin-block:3rem}.cfaafcf{grid-template-columns:1fr;gap:.25rem}.cc82af6{align-items:flex-start;flex-direction:column;gap:.6rem}}
+@media(max-width:380px){.c4bc48b{width:calc(100% - 2rem)}.cb43d1e{font-size:1rem;gap:.5rem}.ca01c9e{width:30px;height:30px}.c4b1818 .cf7b0d7{padding:.55rem .7rem}.cbc6bac,.cca0c22{padding:1rem}.cf9bd47{gap:.4rem;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.c141cb0{height:28px}.c825d92{flex-direction:column;align-items:flex-start}.c5fa2ca{padding:1.1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cd4c931{transition:none}}
 </style>
-<link rel="prerender" href="/dashboard/">
-<link rel="prefetch" href="/dashboard/" as="document">
-<link rel="preload" href="/dashboard/" as="document">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-cv" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 5 5 5-5"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 10 4-1.6 7-5.6 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
-<symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M20 15v4c0 1.4-2.2 2.5-5 2.5s-5-1.1-5-2.5v-2"/></symbol>
-<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.5v2"/></symbol>
-<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
-<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.4-6 10.5a6 6 0 0 0 12 0c0-4.1-6-10.5-6-10.5z"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
-<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.3 1a7.6 7.6 0 0 0-1.7-1L15 2.5h-4l-.4 2.6c-.6.3-1.2.6-1.7 1l-2.3-1-2 3.4L4.6 11a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.3-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.3 1 2-3.4z"/></symbol>
-</defs></svg>
-
-<header class="nav">
-  <a class="brand" href="index.html" aria-label="Arbitrum Swap home"><img src="icon.svg" alt=""><span>Arbitrum Swap</span></a>
-  <nav class="nlinks" aria-label="Primary">
-    <a href="#overview">What is it</a>
-    <a href="#compare">Arbitrum vs Ethereum</a>
-    <a href="#how">How to swap</a>
-    <a href="#fees">Fees &amp; gas</a>
-    <a href="#security">Security</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <span class="spacer"></span>
-  <a class="chain" href="/dashboard/" style="text-decoration:none"><img src="assets/net-arbitrum.svg" alt=""><span>Arbitrum One</span><svg class="cv" aria-hidden="true"><use href="#i-cv"/></svg></a>
-  <a class="connect" href="/dashboard/" style="text-decoration:none">Connect wallet</a>
+<a class="c1c46f7" href="#content">Skip to content</a>
+<div class="c4bc48b">
+<nav class="cc1a244" aria-label="Primary navigation">
+<div class="cb43d1e"><span class="ca01c9e" aria-hidden="true"><svg class="c86e838" viewBox="0 0 24 24"><path d="M5 8h14m-4-4 4 4-4 4M19 16H5m4-4-4 4 4 4"/></svg></span>Transfer guide</div>
+<div class="c4b1818"><a class="c724081" href="#key-facts">Key facts</a><a class="c724081" href="#sources">Sources</a><a class="cf7b0d7" href="dashboard/">Swap <span aria-hidden="true">↗</span></a></div>
+</nav>
+<div class="ca40ed8"><nav class="c7cc3ca" aria-label="Breadcrumb"><a href="dashboard/">Home</a> <span>/</span> <span>Swaps</span> <span>/</span> <span>Arbitrum Swap</span></nav></div>
+<header class="c7903e7">
+<div class="c1275cc">
+<p class="c8f8105">Plan your transfer</p>
+<h1>Arbitrum <em>Swap</em>.</h1>
+<p class="c98bba1">An Arbitrum Swap trades ETH, USDC and other tokens on Arbitrum, an Ethereum layer-2 where fees are a fraction of mainnet. A DEX or aggregator routes your order across liquidity pools and shows the minimum received before you sign, your gas is paid in ETH, and your funds stay in your own wallet the whole time.</p>
+<a class="cd4c931" href="dashboard/">Swap <svg class="c86e838" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
+<aside class="c2631ca" aria-labelledby="estimator-title">
+<div class="cbc6bac"><h2 id="estimator-title">Transfer estimator</h2><span class="c709d52">Fee &amp; time</span></div>
+<div class="cca0c22">
+<div class="cf9bd47">
+<div class="c825d92"><span class="caa98dc">From</span><div class="c3e999b"><img src="assets/tokens/eth.svg" alt="Ethereum" width="28" height="28"></div></div>
+<span class="c141cb0" aria-hidden="true"><svg class="c86e838" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+<div class="c825d92"><span class="caa98dc">To</span><div class="c3e999b"><img src="assets/tokens/usdc.svg" alt="USDC" width="28" height="28"></div></div>
+</div>
+<label class="c819859" for="amount">Amount to send</label>
+<div class="c9d1307"><input id="amount" type="text" inputmode="decimal" value="1000" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="amount-help amount-error"><span class="c996c7c">units</span></div>
+<p class="cfaef6d" id="amount-help">Enter 1–1,000,000 units. Use a point or comma for decimals.</p>
+<p class="c39fc26" id="amount-error" role="status" hidden></p>
+<div class="c14c759">
+<div class="ce7331d"><label class="c819859" for="speed">Transfer speed</label><div class="c6b2737"><select id="speed" class="ca632bc"><option value="std">Standard</option><option value="fast">Fast</option><option value="prio">Priority</option></select></div></div>
+<div class="ce7331d"><label class="c819859" for="load">Network load</label><div class="c6b2737"><select id="load" class="ca632bc"><option value="normal">Normal</option><option value="busy">Busy</option></select></div></div>
+</div>
+<div class="c684d33" aria-live="polite" aria-atomic="true">
+<span class="c3ad023">Estimated amount after fee</span>
+<div class="caaa9a8"><output id="net" for="amount">—</output> <span class="cc6c7fc">units</span></div>
+<dl class="cef18f8"><div><dt>Estimated fee</dt><dd><output id="fee" for="amount">—</output></dd></div><div><dt>Estimated time</dt><dd><output id="time" for="amount">—</output></dd></div></dl>
+</div>
+<a class="cd4c931" href="dashboard/">Swap <svg class="c86e838" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<details class="cf91930"><summary>How the estimate is calculated</summary><p>Fee = 0.50 units + 0.25% of the amount, rounded to two decimals. The remaining amount is the input minus the fee. Time starts at 2 minutes and adds one minute per tenfold increase in amount, rounded up; the upper estimate adds 3 minutes.</p></details>
+<noscript><p class="cfaef6d">Enable JavaScript to calculate the fee and time from your amount.</p></noscript>
+</div>
+</aside>
 </header>
-
-<main>
-  <section class="hero">
-    <h1>Arbitrum Swap</h1>
-
-    <section class="card" aria-label="Arbitrum Swap">
-      <div class="tabs">
-        <button class="tab on" type="button">Swap</button>
-        <button class="tab" type="button">Limit</button>
-        <button class="tab" type="button">TWAP</button>
-        <span class="sp"></span>
-        <button class="ic gear" type="button" aria-label="Settings" data-toast="Swap settings are disabled in this demo."><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
-      </div>
-
-      <div class="promo">
-        <div class="promo-txt">
-          <h2 class="promo-h">Swap tokens on Arbitrum One</h2>
-          <p class="promo-sub">Connect your wallet, review the routed quote and sign. Funds and keys stay with you.</p>
-        </div>
-        <div class="promo-grid" aria-hidden="true">
-          <span class="pico"><img src="assets/ethereum-eth.svg" alt=""></span>
-          <span class="pico"><img src="assets/net-arbitrum.svg" alt=""></span>
-          <span class="pico"><img src="assets/usd-coin-usdc.svg" alt=""></span>
-          <span class="pico"><img src="assets/tether-usdt.svg" alt=""></span>
-        </div>
-      </div>
-
-      <div class="cta-wrap"><a class="cta" href="/dashboard/" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Swap</a></div>
-    </section>
-  </section>
-
-  <section class="learn" id="learn">
-    <p class="learn-h">Learn about swapping on Arbitrum</p>
-    <div class="lrow">
-      <details class="lcard" name="learn" id="overview"><summary><span>What is it</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Arbitrum swap on Arbitrum One</h2>
-<p>An <strong>Arbitrum swap</strong> trades one token for another on Arbitrum One, an optimistic rollup that settles on Ethereum. This interface lets you swap ETH, USDC, USDT, ARB and other tokens by routing the trade through decentralized exchanges.</p>
-<h3>Who it is for</h3>
-<p>Anyone who already holds assets on Arbitrum One and wants to rebalance, move into a stablecoin, or pick up ARB without leaving the chain. If your funds are still on Ethereum mainnet, they need to be bridged to Arbitrum One first.</p>
-<h3>What the interface does</h3>
-<p>It reads on-chain liquidity, finds a route across DEX pools and shows the expected output before you sign. The swap itself executes in smart contracts on Arbitrum One, not on this page.</p></div></details>
-
-      <details class="lcard" name="learn" id="compare"><summary><span>Arbitrum vs Ethereum</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Arbitrum One vs Ethereum mainnet</h2>
-<p>The same kind of swap runs on both networks. What changes is where it executes, how it settles and what you pay gas in.</p>
-<div class="tbl"><table>
-<caption>Swapping on Arbitrum One vs Ethereum mainnet</caption>
-<thead><tr><th scope="col"></th><th scope="col">Arbitrum One</th><th scope="col">Ethereum mainnet</th></tr></thead>
-<tbody>
-<tr><th scope="row">Gas</th><td>generally lower per transaction</td><td>generally higher, varies with demand</td></tr>
-<tr><th scope="row">Settlement</th><td>executed on the rollup, batches posted to Ethereum</td><td>final on Ethereum directly</td></tr>
-<tr><th scope="row">Liquidity</th><td>spread across Arbitrum-native pools</td><td>deepest and most fragmented set of pools</td></tr>
-<tr><th scope="row">Gas token</th><td>ETH on Arbitrum One</td><td>ETH</td></tr>
-</tbody>
-</table></div>
-<h3>Same gas token, different network</h3>
-<p>Gas on Arbitrum One is paid in ETH, not ARB. It is still a separate balance from your ETH on mainnet, so you need ETH on Arbitrum One itself.</p>
-<h3>Moving back to Ethereum</h3>
-<p>A swap stays on Arbitrum One. Withdrawing through the native bridge back to Ethereum takes about a 7-day challenge window, so plan around it if you need funds on mainnet.</p></div></details>
-
-      <details class="lcard" name="learn" id="how"><summary><span>How to swap</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>How to swap on Arbitrum One</h2>
-<h3>Route and quote</h3>
-<p>The router compares pools across DEXs on Arbitrum One and returns the best expected output it finds. The quote shows price impact, estimated gas and your slippage tolerance before anything is signed.</p>
-<h3>Step by step</h3>
-<ol>
-<li>Connect your wallet and make sure it is on the Arbitrum One network.</li>
-<li>Choose the token to sell and the token to buy, then enter an amount.</li>
-<li>Review the route, expected output, price impact and estimated gas.</li>
-<li>Approve the sell token once if it is an ERC-20 and this is its first swap from this wallet. Native ETH needs no approval.</li>
-<li>Sign the swap in your wallet; it settles on Arbitrum One and the bought token appears in the same address.</li>
-</ol>
-<p>Quotes move with the market, so refresh before signing if you waited a while.</p></div></details>
-
-      <details class="lcard" name="learn" id="fees"><summary><span>Fees &amp; gas</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>What an Arbitrum swap costs</h2>
-<h3>Gas</h3>
-<p>Each transaction, including an approval and the swap, pays gas in ETH on Arbitrum One. The fee covers executing the transaction and posting its data to Ethereum. See how <a href="https://docs.arbitrum.io/" target="_blank" rel="nofollow noopener">Arbitrum gas works</a>.</p>
-<h3>Trading cost</h3>
-<p>A swap also carries price impact, your slippage tolerance and any pool or aggregator fee. All of these are reflected in the quoted output rather than charged separately.</p>
-<h3>Keep ETH for gas</h3>
-<p>Holding USDC, USDT or ARB does not pay for gas. Keep a small ETH balance on Arbitrum One or you will not be able to approve or sign a swap.</p></div></details>
-
-      <details class="lcard" name="learn" id="security"><summary><span>Security</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody"><h2>Staying safe</h2>
-<h3>Non-custodial by design</h3>
-<p>You connect your own wallet and sign every transaction yourself. The interface routes and quotes; it never holds your funds or keys.</p>
-<h3>Before you sign</h3>
-<ul>
-<li>Confirm you are on Arbitrum One and verify the token contract address; lookalike tokens and fake stablecoins are common.</li>
-<li>Approve only what you need, and revoke old <a href="https://ethereum.org/en/developers/docs/standards/tokens/erc-20/" target="_blank" rel="nofollow noopener">ERC-20</a> allowances you no longer use.</li>
-<li>Check the quote, price impact and slippage before confirming.</li>
-<li>Smart contracts can contain bugs, so risk is never zero.</li>
-</ul></div></details>
-
-      <details class="lcard" name="learn" id="faq"><summary><span>FAQ</span><span class="chev" aria-hidden="true"></span></summary><div class="lbody lfaq"><h2>Arbitrum Swap FAQ</h2>
-<h3>What is an Arbitrum swap?</h3>
-<p>An Arbitrum swap is a token trade executed on Arbitrum One instead of Ethereum mainnet. A DEX pool or router prices the trade, and the result lands in your own wallet after you sign.</p>
-<h3>Which token do I pay gas in on Arbitrum One?</h3>
-<p>Gas on Arbitrum One is paid in ETH, not ARB. Keep some ETH on the Arbitrum One network in the same wallet, even if you mostly hold USDC, USDT or ARB.</p>
-<h3>Can I swap tokens that are still on Ethereum mainnet?</h3>
-<p>Not directly. This interface swaps on Arbitrum One, so mainnet tokens must be bridged over first. The bridge has its own fee and timing, shown by the bridge you use.</p>
-<h3>Why does my swap need an approval?</h3>
-<p>ERC-20 tokens such as USDC, USDT and ARB need a one-time allowance so the router can move them for you. It is a separate transaction that costs gas. Native ETH needs no approval.</p>
-<h3>Is swapping on Arbitrum cheaper than on Ethereum?</h3>
-<p>Gas is generally lower on Arbitrum One, but it still varies with network demand. Price impact and pool fees depend on liquidity and are included in the quote, so compare the quote rather than assuming.</p>
-<h3>Does this interface hold my funds?</h3>
-<p>No. It is non-custodial: you connect your own wallet and sign each transaction. It never has access to your keys or a balance of yours.</p></div></details>
-    </div>
-  </section>
+<section class="c5fa2ca" id="key-facts" aria-labelledby="facts-title"><h2 class="c529aa4" id="facts-title">Key facts</h2><div class="cc3d8c9"><table class="c4d2a99"><tbody><tr><th scope="row">Network</th><td>Arbitrum (Ethereum L2)</td></tr>
+<tr><th scope="row">Assets</th><td>ETH, USDC, USDT, ARB, WBTC and more</td></tr>
+<tr><th scope="row">Gas</th><td>Paid in ETH, low L2 fees</td></tr>
+<tr><th scope="row">Pricing</th><td>Live rate, minimum received shown</td></tr>
+<tr><th scope="row">Routing</th><td>Aggregated across Arbitrum DEX liquidity</td></tr>
+<tr><th scope="row">Custody</th><td>Self-custody — you hold your keys</td></tr></tbody></table></div></section>
+<main class="c4c3560" id="content" tabindex="-1">
+<section class="c73b80e"><h2 class="c1e2c8c">How an Arbitrum Swap works</h2><div class="cba3fdc"><strong>An Arbitrum Swap exchanges one token for another directly on Arbitrum, Ethereum's low-fee layer-2, with a decentralized exchange or aggregator finding the best route through on-chain liquidity.</strong> You connect a self-custody wallet, pick the pair you want to trade, and the interface quotes a live rate along with the minimum received at your chosen slippage. Nothing moves until you approve the token and sign the trade; the swap settles on Arbitrum in seconds once your signature confirms, and your funds never leave your own wallet at any point in the process.<h3>Why the route matters</h3>An aggregator splits a single swap across several pools when that produces a better price than any one venue alone, and it adjusts the split as pool depth shifts between quote and execution. The route you see before signing is an estimate; the trade itself locks in only the minimum received, so a better fill is possible but a worse one past that floor is not.<h3>What happens on-chain</h3>Behind the quote, the swap is a single <a href="https://arbiscan.io/" rel="nofollow noopener" target="_blank">on-chain transaction</a>: your token is deposited into the router, swapped through one or more pools, and the output token lands back in your wallet in the same transaction. There is no intermediate custody step and no separate withdrawal — deposit and receipt happen together or the whole transaction reverts.</div></section>
+<section class="c73b80e"><h2 class="c1e2c8c">Arbitrum Swap fees and price impact</h2><div class="cba3fdc">An Arbitrum Swap costs three things: the pool's trading fee, a small amount of network gas paid in ETH, and price impact from your trade size moving the pool. On a deep pool a modest trade might impact price by a few basis points; on a thin pool the same size can move the rate noticeably, which is why the quote always shows the minimum received rather than a fixed number. Gas on Arbitrum is a fraction of Ethereum mainnet because the network batches transaction data and only posts a compressed version back to Ethereum, so even a small swap rarely costs more than a few cents in gas. Raising your slippage tolerance widens the gap between the quoted rate and the minimum received, which protects the trade from failing in a moving market but allows a worse fill if the price moves against you before confirmation.<table><thead><tr><th>Cost</th><th>What drives it</th><th>Typical range</th></tr></thead><tbody><tr><td>Trading fee</td><td>Pool's fee tier</td><td>0.01%–0.3% of trade size</td></tr><tr><td>Network gas</td><td>Arbitrum L2 execution + L1 data posting</td><td>Low — well under $1 for most swaps</td></tr><tr><td>Price impact</td><td>Trade size relative to pool depth</td><td>Negligible on deep pools, higher on thin ones</td></tr></tbody></table></div></section>
+<section class="c73b80e"><h2 class="c1e2c8c">Which tokens can you trade on an Arbitrum Swap</h2><div class="cba3fdc">ETH, USDC, USDT, ARB, WBTC and a long list of other ERC-20 tokens trade on Arbitrum through its <a href="https://docs.arbitrum.io/" rel="nofollow noopener" target="_blank">decentralized exchanges and aggregators</a>. Reachability depends on live liquidity rather than a fixed whitelist: a pair with deep pools quotes a tight spread, while an illiquid pair might show a wide price impact or no route at all. Before committing to a trade, compare the quoted output across a couple of pairs or amounts; the number that matters is the minimum received after fees and impact, not the headline exchange rate. Checking the same amount on two or three pairs before committing costs nothing and often reveals a meaningfully better route than the first quote shown.</div></section>
+<section class="c73b80e"><h2 class="c1e2c8c">Making an Arbitrum Swap, step by step</h2><div class="cba3fdc">The sequence is the same for any pair, which makes repeating the trade fast once you have done it once.<ul><li>Connect a self-custody wallet set to the Arbitrum network.</li><li>Choose the token you are selling and the token you want to receive.</li><li>Enter the amount and review the quoted rate, minimum received and network fee.</li><li>Approve the token for the router if this is the first time you trade it.</li><li>Sign the swap transaction and wait for it to confirm on Arbitrum.</li></ul></div></section>
+<section class="c73b80e"><h2 class="c1e2c8c">Is an Arbitrum Swap safe to use</h2><div class="cba3fdc">A self-custody swap on Arbitrum never takes custody of your funds; the contract moves tokens only inside the single transaction you sign, and your wallet holds everything before and after. The risks that remain are the ones you control at the moment of signing, which is why checking what you approve matters more than trusting any particular interface. None of this requires trusting the interface itself, since every transaction is visible and signed inside your own wallet before it reaches the chain.<h3>Check the token and the approval</h3>Verify the destination token's contract address against a trusted source such as the project's own documentation or <a href="https://arbiscan.io/" rel="nofollow noopener" target="_blank">a block explorer</a>, since a token with a copied name and symbol can trade under the same ticker on the same chain. Grant a limited approval sized to the trade rather than an unlimited one, so a contract can never move more than you intend, and revoke approvals you no longer use.<h3>The one rule that never changes</h3>No wallet, exchange or support contact ever needs your seed phrase to help you complete a swap. Anyone asking for it is attempting fraud; a legitimate interface only ever asks you to sign a transaction you can read inside your own wallet.</div></section>
+<section class="c73b80e"><h2 class="c1e2c8c">Arbitrum Swap vs swapping on Ethereum mainnet</h2><div class="cba3fdc">The same pair usually costs far less through an Arbitrum Swap than the identical trade on Ethereum mainnet, because Arbitrum executes the swap off the base layer and only posts compressed data back to it. If your tokens already sit on <a href="https://en.wikipedia.org/wiki/Arbitrum" rel="nofollow noopener" target="_blank">Arbitrum</a>, trading there is the cheaper choice outright. If they are still on Ethereum, weigh the one-time cost of bridging against the fees you save on this trade and any future ones — judged, as always, by the net amount you end up holding rather than the quoted rate alone. For frequent trading, the fee saved on each trade compounds over many trades, often outweighing a one-time bridging cost within the first few transactions.</div></section>
+<section class="c73b80e"><h2 class="c1e2c8c">What to do after your Arbitrum Swap settles</h2><div class="cba3fdc">Trading is usually one step inside a larger plan, and Arbitrum's ecosystem gives you places to put the tokens you just received to work. Many traders bridge once and then trade repeatedly on Arbitrum, since each additional swap afterward costs only the low L2 fee.<h3>Putting tokens to use on Arbitrum</h3>Lending markets, liquidity pools and other DeFi protocols on Arbitrum accept the same tokens a swap produces, letting you earn yield or provide liquidity without leaving the network. Keep a small ETH balance set aside for gas so a future swap or transaction never stalls for want of fee money.<h3>Moving value back off Arbitrum</h3>When you want assets back on Ethereum mainnet or another chain, a bridge handles that leg; an Arbitrum Swap only exchanges one token for another on the same network, it does not move value across chains. Treat the two as separate steps and judge each by the net amount it leaves you with.</div></section><section class="c73b80e c9dc092" id="related"><h2 class="c1e2c8c">Related tools</h2><div class="cba3fdc"><ul><li><a href="https://asterdex-app.github.io/">AsterDEX</a></li><li><a href="https://swap-usdc.github.io/">How Swap USDC works</a></li><li><a href="https://llama-swap.github.io/">LlamaSwap explained</a></li><li><a href="https://cowswap-app.github.io/">CowSwap</a></li><li><a href="https://swap-bnb.github.io/">Swap BNB</a></li></ul></div></section>
+<details class="ceb0d06"><summary class="c9a56b2">Do I need ETH for an Arbitrum Swap?</summary><div class="cbfd0c4">Yes. Network gas on Arbitrum is paid in ETH, so keep a small balance even when every token in the trade is a stablecoin. Most wallets flag a swap that would fail from insufficient gas before you sign it.</div></details>
+<details class="ceb0d06"><summary class="c9a56b2">Why is an Arbitrum Swap cheaper than on Ethereum mainnet?</summary><div class="cbfd0c4">Arbitrum executes transactions off the Ethereum base layer and only posts compressed data back to it, which cuts gas to a fraction of mainnet. That gap narrows on networks with higher congestion but Arbitrum still comes out ahead in nearly every case.</div></details>
+<details class="ceb0d06"><summary class="c9a56b2">Do I need an account to swap on Arbitrum?</summary><div class="cbfd0c4">No. You connect a self-custody wallet and trade on-chain directly, with no sign-up and no custody of your funds at any point. The wallet you already use for Arbitrum works the same way here.</div></details>
+<details class="ceb0d06"><summary class="c9a56b2">Why did I receive less than the quoted rate?</summary><div class="cbfd0c4">Price impact from your trade size and the pool's fee reduce the output between quote and execution. The minimum received shown before you sign is the guaranteed floor at your chosen slippage, not the headline rate. Comparing quotes across routes before you sign is the simplest way to reduce this gap.</div></details>
+<details class="ceb0d06"><summary class="c9a56b2">What happens if my Arbitrum Swap transaction fails?</summary><div class="cbfd0c4">The transaction reverts and you keep your original tokens; only the gas spent on the attempt is lost. Nothing is exchanged unless the swap confirms in full.</div></details>
+<details class="ceb0d06"><summary class="c9a56b2">Can I swap any token on Arbitrum?</summary><div class="cbfd0c4">You can swap any token with a live, liquid pool; reachability depends on current liquidity rather than a fixed list. A deep pool quotes a tight price, while a thin or new pool may show high price impact or no route.</div></details>
+<details class="ceb0d06"><summary class="c9a56b2">Is a wallet approval needed for an Arbitrum Swap?</summary><div class="cbfd0c4">Yes, the first time you trade a given token you grant the router a token approval before it can move that balance. Limiting the approval to the amount you intend to trade keeps the contract's reach no larger than necessary, and you can revoke that approval at any time from your wallet or a revocation tool.</div></details>
 </main>
-
-<footer>
-  <div class="foot"><span>&copy; 2026 Arbitrum Swap</span><span class="sep">&middot;</span><a href="legal.html#privacy">Privacy</a><span class="sep">&middot;</span><a href="legal.html#terms">Terms</a><span class="sep">&middot;</span><span>Non-custodial &middot; Arbitrum One</span></div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<section class="c24d4f9" id="sources" aria-labelledby="sources-title"><h2 class="c529aa4" id="sources-title">Sources</h2><ul class="cfaafcf"><li><a class="c828bda" href="https://docs.arbitrum.io/" rel="nofollow noopener" target="_blank">Arbitrum documentation</a></li>
+<li><a class="c828bda" href="https://en.wikipedia.org/wiki/Arbitrum" rel="nofollow noopener" target="_blank">Arbitrum on Wikipedia</a></li>
+<li><a class="c828bda" href="https://arbiscan.io/" rel="nofollow noopener" target="_blank">Arbiscan explorer</a></li></ul></section>
+<footer class="cc82af6"><p>Updated Nov 27, 2026</p><a href="#key-facts">Back to key facts <span aria-hidden="true">↑</span></a></footer>
+</div>
 <script>
-(function(){
-"use strict";
-var tabs=[].slice.call(document.querySelectorAll('.tab'));
-tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.toggle('on',x===t);});});});
-
-var toast=document.getElementById('toast'),tT;
-function notify(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(function(){toast.classList.remove('show');},3000);}
-[].slice.call(document.querySelectorAll('[data-toast]')).forEach(function(b){b.addEventListener('click',function(){notify(b.getAttribute('data-toast'));});});
-
-function openHash(){var id=location.hash.slice(1);if(!id)return;var c=document.getElementById(id);if(c&&c.matches&&c.matches('.lcard[name="learn"]'))c.open=true;}
-window.addEventListener('hashchange',openHash);openHash();
-[].slice.call(document.querySelectorAll('.nlinks a')).forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById(a.getAttribute('href').slice(1));if(c&&c.matches('.lcard'))c.open=true;});});
+(() => {
+  const amount = document.getElementById('amount');
+  const net = document.getElementById('net');
+  const fee = document.getElementById('fee');
+  const time = document.getElementById('time');
+  const error = document.getElementById('amount-error');
+  const speed = document.getElementById('speed');
+  const load = document.getElementById('load');
+  const SPEED = { std: [1, 1], fast: [1.6, 0.5], prio: [2.4, 0.3] };
+  const LOAD = { normal: 0, busy: 3 };
+  const format = new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let timer;
+  function update() {
+    const raw = amount.value.trim();
+    const validFormat = /^(?:\d+(?:[.,]\d{1,2})?|[.,]\d{1,2})$/.test(raw);
+    const value = Number(raw.replace(',', '.'));
+    if (!validFormat || !Number.isFinite(value) || value < 1 || value > 1000000) {
+      amount.setAttribute('aria-invalid', 'true');
+      error.textContent = raw === '' ? 'Enter an amount to calculate your estimate.' : 'Enter a number from 1 to 1,000,000 with up to two decimal places.';
+      error.hidden = false;
+      net.textContent = '—';
+      fee.textContent = '—';
+      time.textContent = '—';
+      return;
+    }
+    amount.removeAttribute('aria-invalid');
+    error.hidden = true;
+    error.textContent = '';
+    const [feeMul, timeMul] = SPEED[speed.value] || SPEED.std;
+    const extra = LOAD[load.value] || 0;
+    const amountCents = Math.round(value * 100);
+    const feeCents = Math.round((50 + amountCents * 0.0025) * feeMul);
+    const base = Math.max(1, Math.round((2 + Math.ceil(Math.log10(value))) * timeMul));
+    const minutes = base + extra;
+    net.textContent = format.format((amountCents - feeCents) / 100);
+    fee.textContent = format.format(feeCents / 100) + ' units';
+    time.textContent = minutes + '–' + (minutes + 3) + ' min';
+  }
+  amount.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(update, 180);
+  });
+  amount.addEventListener('change', () => {
+    clearTimeout(timer);
+    update();
+  });
+  speed.addEventListener('change', update);
+  load.addEventListener('change', update);
+  update();
 })();
 </script>
-</body></html>
+</body>
+</html>

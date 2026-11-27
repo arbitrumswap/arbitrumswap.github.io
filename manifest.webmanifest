@@ -1,1 +1,0 @@
-{"name":"Arbitrum Swap","short_name":"Arbitrum Swap","description":"Arbitrum Swap is a non-custodial interface to swap ETH, USDC, USDT, ARB and other tokens on Arbitrum One through DEX routing, signed from your own wallet.","start_url":"/","display":"standalone","background_color":"#f3f6f9","theme_color":"#f3f6f9","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
